@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Aprende Sin Límites</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    // Si ya hay sesión activa, saltar directo a cursos
+    try {
+      const s = JSON.parse(sessionStorage.getItem('ep_session'));
+      if (s && s.email) window.location.replace('cursos.html');
+    } catch(e){}
+  </script>
+</head>
+<body class="landing-page">
+
+  <!-- NAVBAR -->
+  <nav class="landing-nav" id="landingNav">
+    <div class="lnav-inner">
+      <a href="index.html" class="lnav-logo">
+        <svg viewBox="0 0 60 60" fill="none" width="34"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg>
+        <span>EduPrime</span>
+      </a>
+      <div class="lnav-actions">
+        <button class="lnav-btn-login" id="openLoginModal">Iniciar Sesión</button>
+        <a href="register.html" class="lnav-btn-register">Registrarse</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero-landing">
+    <div class="poster-grid">
+      <div class="pg-row pg-row-1">
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1a0030,#6d28d9)"><span class="pg-icon">🧠</span><span class="pg-name">Inteligencia Artificial</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#003049,#0077b6)"><span class="pg-icon">⚡</span><span class="pg-name">JavaScript Avanzado</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1b4332,#40916c)"><span class="pg-icon">📊</span><span class="pg-name">Data Science</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#7b2d8b,#c77dff)"><span class="pg-icon">🎨</span><span class="pg-name">Diseño UI/UX</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#7f1d1d,#ef4444)"><span class="pg-icon">🚀</span><span class="pg-name">Emprendimiento</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0c1445,#3b82f6)"><span class="pg-icon">⚛️</span><span class="pg-name">React & TypeScript</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#431407,#f97316)"><span class="pg-icon">🎯</span><span class="pg-name">Marketing Digital</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1e1b4b,#818cf8)"><span class="pg-icon">🐍</span><span class="pg-name">Python Pro</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1a0030,#6d28d9)"><span class="pg-icon">🧠</span><span class="pg-name">Inteligencia Artificial</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#003049,#0077b6)"><span class="pg-icon">⚡</span><span class="pg-name">JavaScript Avanzado</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#7b2d8b,#c77dff)"><span class="pg-icon">🎨</span><span class="pg-name">Diseño UI/UX</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1b4332,#40916c)"><span class="pg-icon">📊</span><span class="pg-name">Data Science</span></div>
+      </div>
+      <div class="pg-row pg-row-2">
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#064e3b,#059669)"><span class="pg-icon">💰</span><span class="pg-name">Finanzas Personales</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1c1917,#78716c)"><span class="pg-icon">📷</span><span class="pg-name">Fotografía Pro</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0f172a,#0ea5e9)"><span class="pg-icon">🌐</span><span class="pg-name">Node.js & APIs</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#2d1b69,#7c3aed)"><span class="pg-icon">🗄️</span><span class="pg-name">SQL & Bases de Datos</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1a1a1a,#d97706)"><span class="pg-icon">📱</span><span class="pg-name">Flutter Mobile</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#450a0a,#dc2626)"><span class="pg-icon">🔒</span><span class="pg-name">Ciberseguridad</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#042f2e,#0d9488)"><span class="pg-icon">☁️</span><span class="pg-name">Cloud Computing</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1e3a5f,#2563eb)"><span class="pg-icon">🎮</span><span class="pg-name">Videojuegos</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#064e3b,#059669)"><span class="pg-icon">💰</span><span class="pg-name">Finanzas Personales</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0f172a,#0ea5e9)"><span class="pg-icon">🌐</span><span class="pg-name">Node.js & APIs</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#450a0a,#dc2626)"><span class="pg-icon">🔒</span><span class="pg-name">Ciberseguridad</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1c1917,#78716c)"><span class="pg-icon">📷</span><span class="pg-name">Fotografía Pro</span></div>
+      </div>
+      <div class="pg-row pg-row-3">
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#3b0764,#a855f7)"><span class="pg-icon">🤖</span><span class="pg-name">Machine Learning</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0c2340,#1d4ed8)"><span class="pg-icon">🖌️</span><span class="pg-name">Adobe Illustrator</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#14532d,#22c55e)"><span class="pg-icon">📈</span><span class="pg-name">Excel Avanzado</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#4a1942,#ec4899)"><span class="pg-icon">🎬</span><span class="pg-name">Edición de Video</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1c1917,#b45309)"><span class="pg-icon">🔧</span><span class="pg-name">DevOps & Docker</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#042f2e,#14b8a6)"><span class="pg-icon">💡</span><span class="pg-name">Liderazgo</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0f172a,#6366f1)"><span class="pg-icon">🏗️</span><span class="pg-name">Arquitectura SW</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#1a0030,#7c3aed)"><span class="pg-icon">🌍</span><span class="pg-name">Inglés Negocios</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#3b0764,#a855f7)"><span class="pg-icon">🤖</span><span class="pg-name">Machine Learning</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#14532d,#22c55e)"><span class="pg-icon">📈</span><span class="pg-name">Excel Avanzado</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#4a1942,#ec4899)"><span class="pg-icon">🎬</span><span class="pg-name">Edición de Video</span></div>
+        <div class="pg-card" style="--bg:linear-gradient(160deg,#0c2340,#1d4ed8)"><span class="pg-icon">🖌️</span><span class="pg-name">Adobe Illustrator</span></div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-center">
+      <h1 class="hero-main-title">Cursos <em>ilimitados</em> para<br/>tu crecimiento profesional</h1>
+      <p class="hero-main-sub">Aprende donde quieras. Cancela cuando quieras.</p>
+      <div class="hero-email-group">
+        <input type="email" id="heroEmail" placeholder="Correo electrónico" class="hero-email-input"/>
+        <button class="hero-cta-btn" id="heroCta">Comenzar →</button>
+      </div>
+      <p class="hero-disclaimer">Sin tarjeta de crédito requerida.</p>
+      <div class="hero-trust">
+        <div class="trust-item"><span class="trust-num">120+</span><span class="trust-label">Cursos</span></div>
+        <span class="trust-dot">•</span>
+        <div class="trust-item"><span class="trust-num">15,000+</span><span class="trust-label">Alumnos</span></div>
+        <span class="trust-dot">•</span>
+        <div class="trust-item"><span class="trust-num">98%</span><span class="trust-label">Satisfacción</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ EDUPRIME -->
+  <section class="why-section">
+    <div class="why-inner">
+      <h2 class="why-title">¿Por qué elegir <span>EduPrime</span>?</h2>
+      <p class="why-sub">Todo lo que necesitas para transformar tu carrera en un solo lugar</p>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🎓</div><h3>Instructores Expertos</h3><p>Aprende de profesionales activos en empresas como Google, Meta, Amazon y más.</p></div>
+        <div class="why-card"><div class="why-icon">📜</div><h3>Certificados Reconocidos</h3><p>Obtén certificados avalados que puedes compartir en LinkedIn y tu CV.</p></div>
+        <div class="why-card"><div class="why-icon">♾️</div><h3>Acceso de Por Vida</h3><p>Compra una vez y accede siempre. El contenido es tuyo para siempre.</p></div>
+        <div class="why-card"><div class="why-icon">📱</div><h3>Multiplataforma</h3><p>Aprende desde tu computadora, tablet o celular donde y cuando quieras.</p></div>
+        <div class="why-card"><div class="why-icon">🤝</div><h3>Comunidad Activa</h3><p>Únete a grupos de estudio, foros y networking con otros alumnos.</p></div>
+        <div class="why-card"><div class="why-icon">🔄</div><h3>Contenido Actualizado</h3><p>Cursos en constante actualización para mantenerte al día con la industria.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORÍAS -->
+  <section class="cats-section">
+    <div class="cats-inner">
+      <h2 class="cats-title">Explora por categoría</h2>
+      <div class="cats-grid">
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#0f3460,#16213e)"><span class="cc-icon">💻</span><span class="cc-name">Programación</span><span class="cc-count">38 cursos</span></a>
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#3b0764,#6d28d9)"><span class="cc-icon">🎨</span><span class="cc-name">Diseño</span><span class="cc-count">24 cursos</span></a>
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#7b2d00,#c2410c)"><span class="cc-icon">📈</span><span class="cc-name">Marketing</span><span class="cc-count">18 cursos</span></a>
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#052e16,#15803d)"><span class="cc-icon">💰</span><span class="cc-name">Negocios</span><span class="cc-count">22 cursos</span></a>
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#1e1b4b,#4338ca)"><span class="cc-icon">🤖</span><span class="cc-name">Datos & IA</span><span class="cc-count">16 cursos</span></a>
+        <a href="#" onclick="requireLoginRedirect('categorias.html'); return false;" class="cat-card" style="--cc-bg:linear-gradient(135deg,#1c1917,#57534e)"><span class="cc-icon">📷</span><span class="cc-name">Fotografía</span><span class="cc-count">12 cursos</span></a>
+      </div>
+      <div class="cats-cta">
+        <button class="btn-see-all" onclick="requireLoginRedirect('cursos.html')">Ver todos los cursos →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="testimonials-section">
+    <div class="test-inner">
+      <h2 class="test-title">Lo que dicen nuestros alumnos</h2>
+      <div class="test-grid">
+        <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"Gracias a EduPrime conseguí mi primer trabajo como desarrollador web en solo 6 meses. Los cursos son increíblemente prácticos."</p><div class="test-author"><div class="test-avatar">JM</div><div><span class="test-name">José Martínez</span><span class="test-role">Frontend Dev @ Startup MX</span></div></div></div>
+        <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"El curso de Data Science transformó mi carrera. Pasé de analista junior a Senior en un año. Totalmente recomendado."</p><div class="test-author"><div class="test-avatar">AL</div><div><span class="test-name">Ana López</span><span class="test-role">Senior Data Scientist @ Fintech</span></div></div></div>
+        <div class="test-card"><div class="test-stars">★★★★★</div><p class="test-quote">"La calidad de los instructores es excepcional. Aprendes cosas que realmente se usan en la industria, no teoría vacía."</p><div class="test-author"><div class="test-avatar">CR</div><div><span class="test-name">Carlos Reyes</span><span class="test-role">UX Designer @ Agencia Digital</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="landing-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" class="lnav-logo"><svg viewBox="0 0 60 60" fill="none" width="30"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg><span>EduPrime</span></a>
+        <p class="footer-tagline">Conocimiento sin límites</p>
+      </div>
+      <div class="footer-links">
+        <a href="#">Instructores</a>
+        <a href="#">Blog</a>
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+      </div>
+      <p class="footer-copy">© 2025 EduPrime. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL LOGIN -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div class="modal-logo"><svg viewBox="0 0 60 60" fill="none" width="44"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg></div>
+      <h2 class="modal-title">Bienvenido de vuelta</h2>
+      <p class="modal-sub">Accede a tu cuenta y sigue aprendiendo</p>
+
+      <div id="loginError" class="form-error" style="display:none"></div>
+
+      <form id="modalLoginForm" novalidate>
+        <div class="field-group">
+          <label for="m-email">Correo electrónico</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <input type="email" id="m-email" placeholder="tu@correo.com" required/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="m-password">Contraseña</label>
+          <div class="input-wrap">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <input type="password" id="m-password" placeholder="••••••••" required/>
+            <button type="button" class="toggle-pass" onclick="togglePass('m-password')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-options">
+          <label class="checkbox-wrap"><input type="checkbox"/><span class="checkmark"></span>Recordarme</label>
+          <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button type="submit" class="btn-primary" id="modalLoginBtn">
+          <span>Iniciar sesión</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="divider"><span>o continúa con</span></div>
+      <div class="social-btns">
+        <button class="btn-social"><svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Google</button>
+        <button class="btn-social"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook</button>
+      </div>
+      <p class="register-prompt">¿No tienes cuenta? <a href="register.html" class="register-link">Regístrate gratis</a></p>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

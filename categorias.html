@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Categorías</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="auth.js"></script>
+  <script>if (!Auth.requireLogin()) {} Auth.lockBackButton();</script>
+</head>
+<body class="courses-page">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="cursos.html" class="nav-logo"><svg viewBox="0 0 60 60" fill="none" width="34"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg><span>EduPrime</span></a>
+      <div class="nav-links">
+        <a href="cursos.html" class="nav-link">Cursos</a>
+        <a href="categorias.html" class="nav-link active">Categorías</a>
+        <a href="instructores.html" class="nav-link">Instructores</a>
+        <a href="admin.html" class="nav-link nav-link-admin" data-admin-only style="display:none">⚙️ Admin</a>
+      </div>
+      <div class="nav-actions">
+        <div class="user-menu" id="userMenu">
+          <div class="user-avatar" id="userAvatarBtn" data-user-avatar>US</div>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header"><div class="ud-avatar" data-user-avatar>US</div><div><span class="ud-name" data-user-name>Usuario</span><span class="ud-email" data-user-email></span><span class="ud-role" data-user-role>Alumno</span></div></div>
+            <hr class="ud-divider"/>
+            <a href="admin.html" class="ud-item" data-admin-only style="display:none">⚙️ Panel Admin</a>
+            <a href="#" class="ud-item">👤 Mi perfil</a>
+            <hr class="ud-divider"/>
+            <button class="ud-item ud-logout" onclick="Auth.logout()">🚪 Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="courses-hero" style="min-height:280px; padding:5rem 2rem 2rem">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content" style="max-width:700px; margin:0 auto; text-align:center">
+      <h1 class="hero-title" style="font-size:2.4rem">Todas las <em>Categorías</em></h1>
+      <p class="hero-desc">Elige tu área de interés y explora los cursos disponibles</p>
+    </div>
+  </section>
+
+  <section class="courses-section">
+    <div class="cats-full-grid">
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#0f3460,#16213e)">
+        <div class="cfc-icon">💻</div>
+        <div class="cfc-body">
+          <h3>Programación</h3>
+          <p>JavaScript, Python, React, Node.js, Flutter, algoritmos y estructuras de datos.</p>
+          <div class="cfc-tags"><span>JavaScript</span><span>Python</span><span>React</span><span>Node.js</span><span>+30 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">38 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#3b0764,#6d28d9)">
+        <div class="cfc-icon">🎨</div>
+        <div class="cfc-body">
+          <h3>Diseño</h3>
+          <p>UI/UX, Figma, Adobe Illustrator, Photoshop, motion design y branding.</p>
+          <div class="cfc-tags"><span>Figma</span><span>Illustrator</span><span>UI/UX</span><span>Branding</span><span>+18 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">24 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#7b2d00,#c2410c)">
+        <div class="cfc-icon">📈</div>
+        <div class="cfc-body">
+          <h3>Marketing Digital</h3>
+          <p>SEO, Google Ads, Facebook Ads, email marketing, redes sociales y analítica.</p>
+          <div class="cfc-tags"><span>SEO</span><span>Google Ads</span><span>Social Media</span><span>Email</span><span>+12 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">18 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#052e16,#15803d)">
+        <div class="cfc-icon">💰</div>
+        <div class="cfc-body">
+          <h3>Negocios</h3>
+          <p>Emprendimiento, finanzas, liderazgo, gestión de proyectos e inversión.</p>
+          <div class="cfc-tags"><span>Finanzas</span><span>Liderazgo</span><span>Startup</span><span>Inversión</span><span>+16 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">22 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#1e1b4b,#4338ca)">
+        <div class="cfc-icon">🤖</div>
+        <div class="cfc-body">
+          <h3>Datos & Inteligencia Artificial</h3>
+          <p>Data Science, Machine Learning, Deep Learning, SQL, Power BI y visualización.</p>
+          <div class="cfc-tags"><span>Python</span><span>ML</span><span>SQL</span><span>TensorFlow</span><span>+10 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">16 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+      <a href="cursos.html" class="cat-full-card" style="--cc-bg:linear-gradient(135deg,#1c1917,#57534e)">
+        <div class="cfc-icon">📷</div>
+        <div class="cfc-body">
+          <h3>Fotografía & Video</h3>
+          <p>Fotografía profesional, Lightroom, edición de video, cinematografía y YouTube.</p>
+          <div class="cfc-tags"><span>Fotografía</span><span>Lightroom</span><span>Premiere</span><span>YouTube</span><span>+8 más</span></div>
+        </div>
+        <div class="cfc-meta"><span class="cfc-count">12 cursos</span><span class="cfc-arrow">→</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>

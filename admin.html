@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Panel Admin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="auth.js"></script>
+  <script>if (!Auth.requireAdmin()) {} Auth.lockBackButton();</script>
+</head>
+<body class="admin-page">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="asb-logo">
+      <svg viewBox="0 0 60 60" fill="none" width="32"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg>
+      <span>EduPrime</span>
+    </div>
+    <nav class="asb-nav">
+      <button class="asb-item active" data-tab="dashboard">📊 Dashboard</button>
+      <button class="asb-item" data-tab="usuarios">👥 Usuarios</button>
+      <button class="asb-item" data-tab="cursos">📚 Cursos</button>
+      <hr class="asb-divider"/>
+      <a href="cursos.html" class="asb-item">🏠 Ir al sitio</a>
+      <button class="asb-item asb-logout" onclick="Auth.logout()">🚪 Cerrar sesión</button>
+    </nav>
+    <div class="asb-user">
+      <div class="asb-avatar" data-user-avatar>AD</div>
+      <div><span data-user-name>Admin</span><small>Administrador</small></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+    <header class="admin-header">
+      <h1 class="admin-page-title" id="pageTitle">Dashboard</h1>
+      <div class="admin-header-right">
+        <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+      </div>
+    </header>
+
+    <!-- ── TAB: DASHBOARD ── -->
+    <div class="admin-tab active" id="tab-dashboard">
+      <div class="stats-row">
+        <div class="stat-card"><div class="sc-icon">👥</div><div class="sc-body"><span class="sc-num" id="st-usuarios">—</span><span class="sc-label">Usuarios totales</span></div></div>
+        <div class="stat-card"><div class="sc-icon">✅</div><div class="sc-body"><span class="sc-num" id="st-activos">—</span><span class="sc-label">Usuarios activos</span></div></div>
+        <div class="stat-card"><div class="sc-icon">🚫</div><div class="sc-body"><span class="sc-num" id="st-baneados">—</span><span class="sc-label">Suspendidos</span></div></div>
+        <div class="stat-card"><div class="sc-icon">📚</div><div class="sc-body"><span class="sc-num" id="st-cursos">12</span><span class="sc-label">Cursos activos</span></div></div>
+      </div>
+
+      <div class="dashboard-panels">
+        <div class="dash-panel">
+          <h3 class="dash-panel-title">Usuarios recientes</h3>
+          <div id="recentUsers" class="dash-list">
+            <div class="dash-loading">Cargando...</div>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <h3 class="dash-panel-title">Actividad</h3>
+          <div class="activity-list">
+            <div class="act-item"><span class="act-icon">🟢</span><span>Servidor activo</span><span class="act-time">Ahora</span></div>
+            <div class="act-item"><span class="act-icon">📚</span><span>12 cursos publicados</span><span class="act-time">Hoy</span></div>
+            <div class="act-item"><span class="act-icon">⚙️</span><span>Panel admin disponible</span><span class="act-time">Hoy</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TAB: USUARIOS ── -->
+    <div class="admin-tab" id="tab-usuarios">
+      <div class="tab-toolbar">
+        <input type="text" class="admin-search" id="userSearch" placeholder="Buscar usuario por nombre o email..."/>
+        <select class="admin-select" id="userFilter">
+          <option value="all">Todos</option>
+          <option value="activo">Activos</option>
+          <option value="suspendido">Suspendidos</option>
+          <option value="nuevo">Nuevos (7 días)</option>
+        </select>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="usersTable">
+          <thead>
+            <tr><th>Usuario</th><th>Email</th><th>Rol</th><th>Estado</th><th>Registro</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="usersTbody">
+            <tr><td colspan="6" class="table-loading">Cargando usuarios...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── TAB: CURSOS ── -->
+    <div class="admin-tab" id="tab-cursos">
+      <div class="tab-toolbar">
+        <input type="text" class="admin-search" id="courseSearch" placeholder="Buscar curso..."/>
+        <button class="btn-admin-add" id="btnAddCourse">+ Agregar curso</button>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Curso</th><th>Categoría</th><th>Precio</th><th>Nivel</th><th>Estado</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="coursesTbody">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL PENALIZAR USUARIO -->
+  <div class="modal-overlay" id="penaltyModal">
+    <div class="modal-card" style="max-width:460px">
+      <button class="modal-close" onclick="closePenaltyModal()">✕</button>
+      <h2 class="modal-title" style="font-size:1.4rem">Penalizar usuario</h2>
+      <p class="modal-sub" id="penaltyUserName">—</p>
+      <div class="field-group" style="margin-top:1.2rem">
+        <label>Tipo de penalización</label>
+        <div class="input-wrap">
+          <select id="penaltyType" style="width:100%;padding:.7rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none">
+            <option value="warning">⚠️ Advertencia (cuenta activa)</option>
+            <option value="suspend">🚫 Suspender cuenta</option>
+            <option value="ban">🔴 Baneo permanente</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-group">
+        <label>Motivo</label>
+        <div class="input-wrap">
+          <textarea id="penaltyReason" rows="3" placeholder="Describe el motivo de la penalización..." style="width:100%;padding:.7rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;resize:vertical"></textarea>
+        </div>
+      </div>
+      <button class="btn-primary" id="confirmPenalty" style="margin-top:.5rem">
+        <span>Confirmar penalización</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL AGREGAR/EDITAR CURSO -->
+  <div class="modal-overlay" id="courseModal">
+    <div class="modal-card" style="max-width:540px; max-height:90vh; overflow-y:auto">
+      <button class="modal-close" onclick="closeCourseModal()">✕</button>
+      <h2 class="modal-title" id="courseModalTitle" style="font-size:1.4rem">Agregar curso</h2>
+      <form id="courseForm" style="margin-top:1.2rem">
+        <input type="hidden" id="courseId"/>
+        <div class="fields-row">
+          <div class="field-group">
+            <label>Título del curso *</label>
+            <div class="input-wrap"><input type="text" id="cf-titulo" placeholder="Nombre del curso" required/></div>
+          </div>
+          <div class="field-group">
+            <label>Categoría</label>
+            <div class="input-wrap">
+              <select id="cf-categoria" style="width:100%;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none">
+                <option value="programacion">Programación</option>
+                <option value="diseno">Diseño</option>
+                <option value="marketing">Marketing</option>
+                <option value="negocios">Negocios</option>
+                <option value="datos">Datos & IA</option>
+                <option value="fotografia">Fotografía</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Descripción</label>
+          <div class="input-wrap"><textarea id="cf-desc" rows="2" placeholder="Descripción breve del curso..." style="width:100%;padding:.7rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none;resize:vertical"></textarea></div>
+        </div>
+        <div class="fields-row">
+          <div class="field-group">
+            <label>Precio anterior ($)</label>
+            <div class="input-wrap"><input type="number" id="cf-precio-old" placeholder="999"/></div>
+          </div>
+          <div class="field-group">
+            <label>Precio actual ($) *</label>
+            <div class="input-wrap"><input type="number" id="cf-precio" placeholder="499" required/></div>
+          </div>
+        </div>
+        <div class="fields-row">
+          <div class="field-group">
+            <label>Horas de contenido</label>
+            <div class="input-wrap"><input type="number" id="cf-horas" placeholder="40"/></div>
+          </div>
+          <div class="field-group">
+            <label>Nivel</label>
+            <div class="input-wrap">
+              <select id="cf-nivel" style="width:100%;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none">
+                <option value="basic">Básico</option>
+                <option value="inter">Intermedio</option>
+                <option value="adv">Avanzado</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="fields-row">
+          <div class="field-group">
+            <label>Instructor</label>
+            <div class="input-wrap"><input type="text" id="cf-instructor" placeholder="Nombre del instructor"/></div>
+          </div>
+          <div class="field-group">
+            <label>Badge</label>
+            <div class="input-wrap">
+              <select id="cf-badge" style="width:100%;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none">
+                <option value="">Sin badge</option>
+                <option value="hot">🔥 Popular</option>
+                <option value="new">✨ Nuevo</option>
+                <option value="sale">💸 Oferta</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>URL de imagen (src)</label>
+          <div class="input-wrap"><input type="text" id="cf-img" placeholder="https://... o assets/img/mi-curso.jpg" oninput="previewCourseImg(this.value)"/></div>
+          <div id="cf-img-wrap" style="margin-top:8px;display:none">
+            <img id="cf-img-preview" src="" alt="preview" style="width:100%;max-height:140px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.1)" onerror="this.parentElement.style.display='none'"/>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>Estado</label>
+          <div class="input-wrap">
+            <select id="cf-estado" style="width:100%;padding:.8rem 1rem;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:#f0ead6;font-family:'DM Sans',sans-serif;font-size:.92rem;outline:none">
+              <option value="visible">Visible</option>
+              <option value="oculto">Oculto</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="margin-top:.5rem">
+          <span id="courseFormBtnText">Guardar curso</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal-card" style="max-width:380px; text-align:center">
+      <div style="font-size:3rem;margin-bottom:1rem">⚠️</div>
+      <h2 class="modal-title" style="font-size:1.3rem" id="confirmMsg">¿Estás seguro?</h2>
+      <p class="modal-sub">Esta acción no se puede deshacer fácilmente.</p>
+      <div style="display:flex;gap:1rem;margin-top:1.5rem">
+        <button class="btn-primary" style="flex:1;background:rgba(255,255,255,.05);color:#9a8f7a" onclick="closeConfirm()">Cancelar</button>
+        <button class="btn-primary" style="flex:1;background:linear-gradient(135deg,#e74c3c,#c0392b)" id="confirmOkBtn">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span class="toast-icon">✅</span><span class="toast-msg">Acción completada</span></div>
+
+  <script src="main.js"></script>
+</body>
+</html>

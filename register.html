@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Crear Cuenta</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script>
+    try {
+      const s = JSON.parse(sessionStorage.getItem('ep_session'));
+      if (s && s.email) window.location.replace('cursos.html');
+    } catch(e){}
+  </script>
+</head>
+<body class="login-page">
+  <div class="particles" id="particles"></div>
+  <div class="deco-lines"><span></span><span></span><span></span></div>
+
+  <div class="login-wrapper">
+    <div class="brand-panel">
+      <div class="brand-inner">
+        <div class="logo-mark"><svg viewBox="0 0 60 60" fill="none"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><polygon points="30,12 48,22 48,42 30,50 12,42 12,22" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.4"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg></div>
+        <h1 class="brand-name">EduPrime</h1>
+        <p class="brand-tagline">Tu viaje comienza aquí</p>
+        <div class="benefits-list">
+          <div class="benefit-item"><span class="benefit-icon">🎯</span><span>Acceso a +120 cursos especializados</span></div>
+          <div class="benefit-item"><span class="benefit-icon">🏆</span><span>Certificados con validez internacional</span></div>
+          <div class="benefit-item"><span class="benefit-icon">👨‍🏫</span><span>Instructores expertos de la industria</span></div>
+          <div class="benefit-item"><span class="benefit-icon">📱</span><span>Aprende desde cualquier dispositivo</span></div>
+          <div class="benefit-item"><span class="benefit-icon">♾️</span><span>Acceso de por vida a tu contenido</span></div>
+        </div>
+        <div class="floating-icons">
+          <div class="fi fi-1">🚀</div><div class="fi fi-2">⭐</div><div class="fi fi-3">🎓</div><div class="fi fi-4">💻</div><div class="fi fi-5">📖</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-panel">
+      <div class="form-card">
+        <h2 class="form-title">Crear cuenta</h2>
+        <p class="form-sub">Únete a miles de estudiantes hoy</p>
+        <div id="regError" class="form-error" style="display:none"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="fields-row">
+            <div class="field-group">
+              <label for="nombre">Nombre</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <input type="text" id="nombre" placeholder="Juan" required/>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="apellido">Apellido</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <input type="text" id="apellido" placeholder="García"/>
+              </div>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="reg-email">Correo electrónico</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <input type="email" id="reg-email" placeholder="tu@correo.com" required/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="reg-password">Contraseña</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+              <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" required/>
+            </div>
+            <div class="password-strength"><div class="strength-fill" id="strength-fill"></div></div>
+            <span class="strength-label" id="strength-label"></span>
+          </div>
+          <div class="field-group">
+            <label for="confirm-password">Confirmar contraseña</label>
+            <div class="input-wrap">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+              <input type="password" id="confirm-password" placeholder="Repite tu contraseña" required/>
+            </div>
+          </div>
+          <label class="checkbox-wrap terms-wrap">
+            <input type="checkbox" id="terms"/>
+            <span class="checkmark"></span>
+            Acepto los <a href="#">Términos de servicio</a> y la <a href="#">Política de privacidad</a>
+          </label>
+          <button type="submit" class="btn-primary" id="registerBtn" disabled>
+            <span>Crear mi cuenta</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </form>
+
+        <p class="register-prompt">¿Ya tienes cuenta? <a href="index.html" class="register-link">Inicia sesión</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

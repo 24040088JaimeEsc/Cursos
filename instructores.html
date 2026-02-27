@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Instructores</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="auth.js"></script>
+  <script>if (!Auth.requireLogin()) {} Auth.lockBackButton();</script>
+</head>
+<body class="courses-page">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="cursos.html" class="nav-logo"><svg viewBox="0 0 60 60" fill="none" width="34"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg><span>EduPrime</span></a>
+      <div class="nav-links">
+        <a href="cursos.html" class="nav-link">Cursos</a>
+        <a href="categorias.html" class="nav-link">Categorías</a>
+        <a href="instructores.html" class="nav-link active">Instructores</a>
+        <a href="admin.html" class="nav-link nav-link-admin" data-admin-only style="display:none">⚙️ Admin</a>
+      </div>
+      <div class="nav-actions">
+        <div class="user-menu" id="userMenu">
+          <div class="user-avatar" id="userAvatarBtn" data-user-avatar>US</div>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header"><div class="ud-avatar" data-user-avatar>US</div><div><span class="ud-name" data-user-name>Usuario</span><span class="ud-email" data-user-email></span><span class="ud-role" data-user-role>Alumno</span></div></div>
+            <hr class="ud-divider"/>
+            <a href="admin.html" class="ud-item" data-admin-only style="display:none">⚙️ Panel Admin</a>
+            <a href="#" class="ud-item">👤 Mi perfil</a>
+            <hr class="ud-divider"/>
+            <button class="ud-item ud-logout" onclick="Auth.logout()">🚪 Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="courses-hero" style="min-height:280px; padding:5rem 2rem 2rem">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content" style="max-width:700px; margin:0 auto; text-align:center">
+      <h1 class="hero-title" style="font-size:2.4rem">Nuestros <em>Instructores</em></h1>
+      <p class="hero-desc">Expertos activos en las mejores empresas del mundo</p>
+    </div>
+  </section>
+
+  <section class="courses-section">
+    <div class="instructors-grid">
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">JL</div><div class="ic-badge">⚡</div></div>
+        <h3 class="ic-name">Jorge López</h3>
+        <p class="ic-role">Senior Dev @ Google</p>
+        <p class="ic-bio">10 años desarrollando aplicaciones web a escala. Especialista en JavaScript moderno y arquitecturas frontend de alto rendimiento.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>4</span><small>Cursos</small></div><div class="ic-stat"><span>32k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.9★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>JavaScript</span><span>Node.js</span><span>React</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">MR</div><div class="ic-badge">🎨</div></div>
+        <h3 class="ic-name">María Rodríguez</h3>
+        <p class="ic-role">UX Lead @ Spotify</p>
+        <p class="ic-bio">Diseñadora con 8 años creando experiencias digitales para millones de usuarios. Apasionada por la accesibilidad y los design systems.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>3</span><small>Cursos</small></div><div class="ic-stat"><span>18k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.8★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>Figma</span><span>UI/UX</span><span>Design Systems</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">AC</div><div class="ic-badge">🤖</div></div>
+        <h3 class="ic-name">Andrés Castro</h3>
+        <p class="ic-role">Data Scientist @ Meta</p>
+        <p class="ic-bio">PhD en Ciencias de la Computación. Ha publicado investigaciones en Machine Learning aplicado a redes sociales a escala global.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>5</span><small>Cursos</small></div><div class="ic-stat"><span>45k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.9★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>Python</span><span>ML</span><span>TensorFlow</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">LP</div><div class="ic-badge">⚛️</div></div>
+        <h3 class="ic-name">Laura Pérez</h3>
+        <p class="ic-role">Frontend Lead @ Microsoft</p>
+        <p class="ic-bio">Desarrolladora full-stack con enfoque en TypeScript y ecosistema React. Contribuidora activa de proyectos open source.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>3</span><small>Cursos</small></div><div class="ic-stat"><span>22k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.7★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>React</span><span>TypeScript</span><span>Testing</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">SV</div><div class="ic-badge">📈</div></div>
+        <h3 class="ic-name">Sofía Vargas</h3>
+        <p class="ic-role">CMO @ HubSpot LatAm</p>
+        <p class="ic-bio">Estratega de marketing digital con +15 años generando crecimiento para empresas B2B y B2C en América Latina y Europa.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>4</span><small>Cursos</small></div><div class="ic-stat"><span>38k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.8★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>SEO</span><span>Google Ads</span><span>Social Media</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+      <div class="instructor-card">
+        <div class="ic-avatar-wrap"><div class="ic-avatar">IT</div><div class="ic-badge">📷</div></div>
+        <h3 class="ic-name">Isabella Torres</h3>
+        <p class="ic-role">Fotógrafa — National Geographic</p>
+        <p class="ic-bio">Fotógrafa documental con trabajo publicado en más de 20 países. Premio a mejor fotografía de naturaleza 2022.</p>
+        <div class="ic-stats"><div class="ic-stat"><span>2</span><small>Cursos</small></div><div class="ic-stat"><span>12k</span><small>Alumnos</small></div><div class="ic-stat"><span>4.9★</span><small>Rating</small></div></div>
+        <div class="ic-tags"><span>Fotografía</span><span>Lightroom</span><span>Composición</span></div>
+        <a href="cursos.html" class="ic-btn">Ver cursos →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>

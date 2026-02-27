@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduPrime — Cursos</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <script src="auth.js"></script>
+  <script>
+    // Protección inmediata antes de renderizar
+    if (!Auth.requireLogin()) { /* redirige */ }
+    Auth.lockBackButton();
+  </script>
+</head>
+<body class="courses-page">
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="cursos.html" class="nav-logo">
+        <svg viewBox="0 0 60 60" fill="none" width="34"><polygon points="30,4 56,18 56,46 30,56 4,46 4,18" stroke="#C9A84C" stroke-width="2" fill="none"/><text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#C9A84C" font-size="18" font-family="serif" font-weight="bold">E</text></svg>
+        <span>EduPrime</span>
+      </a>
+      <div class="nav-links">
+        <a href="cursos.html" class="nav-link active">Cursos</a>
+        <a href="categorias.html" class="nav-link">Categorías</a>
+        <a href="instructores.html" class="nav-link">Instructores</a>
+        <a href="admin.html" class="nav-link nav-link-admin" data-admin-only style="display:none">⚙️ Admin</a>
+      </div>
+      <div class="nav-actions">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Buscar curso..." id="searchInput"/>
+        </div>
+        <div class="user-menu" id="userMenu">
+          <div class="user-avatar" id="userAvatarBtn" data-user-avatar>US</div>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-header">
+              <div class="ud-avatar" data-user-avatar>US</div>
+              <div>
+                <span class="ud-name" data-user-name>Usuario</span>
+                <span class="ud-email" data-user-email>email@correo.com</span>
+                <span class="ud-role" data-user-role>Alumno</span>
+              </div>
+            </div>
+            <hr class="ud-divider"/>
+            <a href="admin.html" class="ud-item" data-admin-only style="display:none">⚙️ Panel Admin</a>
+            <a href="#" class="ud-item">👤 Mi perfil</a>
+            <a href="#" class="ud-item">🎓 Mis cursos</a>
+            <a href="#" class="ud-item">🏆 Certificados</a>
+            <hr class="ud-divider"/>
+            <button class="ud-item ud-logout" onclick="Auth.logout()">🚪 Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="courses-hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-content">
+      <span class="hero-badge">🎓 +120 cursos disponibles</span>
+      <h1 class="hero-title">Aprende <em>lo que quieras</em>,<br/>cuando quieras</h1>
+      <p class="hero-desc">Cursos de alta calidad impartidos por expertos. Obtén certificados reconocidos.</p>
+      <div class="hero-categories">
+        <button class="cat-pill active" data-cat="all">Todos</button>
+        <button class="cat-pill" data-cat="programacion">Programación</button>
+        <button class="cat-pill" data-cat="diseno">Diseño</button>
+        <button class="cat-pill" data-cat="marketing">Marketing</button>
+        <button class="cat-pill" data-cat="negocios">Negocios</button>
+        <button class="cat-pill" data-cat="datos">Datos & IA</button>
+        <button class="cat-pill" data-cat="fotografia">Fotografía</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section class="courses-section" id="categorias">
+    <div class="section-header">
+      <h2 class="section-title">Cursos Disponibles</h2>
+      <span class="section-count" id="courseCount">12 cursos</span>
+    </div>
+    <div class="courses-grid" id="coursesGrid">
+
+      <article class="course-card" data-cat="programacion">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">
+          <img src="assets/img/curso-javascript.jpg" alt="JavaScript" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">⚡</span><span class="placeholder-text">JavaScript</span></div>
+          <span class="card-badge badge-hot">🔥 Popular</span>
+          <div class="card-overlay"><button class="btn-preview">Vista previa</button></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Programación</span><span class="card-level level-inter">Intermedio</span></div>
+          <h3 class="card-title">JavaScript Moderno: De cero a experto</h3>
+          <p class="card-desc">Domina ES6+, async/await, módulos y las mejores prácticas del desarrollo web moderno.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">JL</div><div><span class="inst-name">Jorge López</span><span class="inst-role">Senior Dev @ Google</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.9</span></div><span class="enrollments">12,430 alumnos</span><span class="duration">⏱ 48h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$899</span><span class="price-new">$499</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="diseno">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#0f3460,#533483)">
+          <img src="assets/img/curso-figma.jpg" alt="Figma" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🎨</span><span class="placeholder-text">UI/UX Design</span></div>
+          <span class="card-badge badge-new">✨ Nuevo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Diseño</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">Diseño UI/UX con Figma: Curso completo</h3>
+          <p class="card-desc">Crea interfaces modernas y prototipos interactivos. Aprende design systems y handoff.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">MR</div><div><span class="inst-name">María Rodríguez</span><span class="inst-role">UX Lead @ Spotify</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.8</span></div><span class="enrollments">8,210 alumnos</span><span class="duration">⏱ 32h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$749</span><span class="price-new">$399</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="datos">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#0d1b2a,#1b4332)">
+          <img src="assets/img/curso-python-data.jpg" alt="Python" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🤖</span><span class="placeholder-text">Python & IA</span></div>
+          <span class="card-badge badge-hot">🔥 Popular</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Datos & IA</span><span class="card-level level-adv">Avanzado</span></div>
+          <h3 class="card-title">Python para Data Science e Inteligencia Artificial</h3>
+          <p class="card-desc">Pandas, NumPy, Scikit-learn, TensorFlow y visualización de datos.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">AC</div><div><span class="inst-name">Andrés Castro</span><span class="inst-role">Data Scientist @ Meta</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.9</span></div><span class="enrollments">21,000 alumnos</span><span class="duration">⏱ 65h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$1,199</span><span class="price-new">$649</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="programacion">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#00b4d8,#023e8a)">
+          <img src="assets/img/curso-react.jpg" alt="React" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">⚛️</span><span class="placeholder-text">React + TS</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Programación</span><span class="card-level level-inter">Intermedio</span></div>
+          <h3 class="card-title">React + TypeScript: Aplicaciones Profesionales</h3>
+          <p class="card-desc">Hooks avanzados, Context, Redux Toolkit, Testing y despliegue en producción.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">LP</div><div><span class="inst-name">Laura Pérez</span><span class="inst-role">Frontend Lead @ Microsoft</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★☆ <span>4.7</span></div><span class="enrollments">9,830 alumnos</span><span class="duration">⏱ 42h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$999</span><span class="price-new">$549</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="marketing">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#7b2d8b,#c0392b)">
+          <img src="assets/img/curso-marketing.jpg" alt="Marketing" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">📈</span><span class="placeholder-text">Marketing Digital</span></div>
+          <span class="card-badge badge-sale">💸 Oferta</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Marketing</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">Marketing Digital: Estrategias que Convierten</h3>
+          <p class="card-desc">SEO, Google Ads, redes sociales, email marketing y analítica.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">SV</div><div><span class="inst-name">Sofía Vargas</span><span class="inst-role">CMO @ HubSpot LatAm</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.8</span></div><span class="enrollments">15,600 alumnos</span><span class="duration">⏱ 28h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$699</span><span class="price-new">$299</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="negocios">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#b8860b,#2c1654)">
+          <img src="assets/img/curso-emprendimiento.jpg" alt="Emprendimiento" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🚀</span><span class="placeholder-text">Emprendimiento</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Negocios</span><span class="card-level level-inter">Intermedio</span></div>
+          <h3 class="card-title">De la Idea al Negocio: Emprendimiento Real</h3>
+          <p class="card-desc">Validación de ideas, modelo de negocio, pitch para inversores y crecimiento.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">RM</div><div><span class="inst-name">Roberto Méndez</span><span class="inst-role">Fundador de 3 startups</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.9</span></div><span class="enrollments">7,200 alumnos</span><span class="duration">⏱ 22h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$799</span><span class="price-new">$449</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="programacion">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#1c4a1e,#0d2137)">
+          <img src="assets/img/curso-nodejs.jpg" alt="NodeJS" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🟢</span><span class="placeholder-text">Node.js</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Programación</span><span class="card-level level-inter">Intermedio</span></div>
+          <h3 class="card-title">Node.js & Express: APIs REST Profesionales</h3>
+          <p class="card-desc">Crea backends robustos con autenticación JWT, bases de datos y middleware.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">CG</div><div><span class="inst-name">Carlos Gutiérrez</span><span class="inst-role">Backend Dev @ Amazon</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.8</span></div><span class="enrollments">11,500 alumnos</span><span class="duration">⏱ 38h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$899</span><span class="price-new">$499</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="fotografia">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#2c2c2c,#4a2040)">
+          <img src="assets/img/curso-fotografia.jpg" alt="Fotografía" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">📷</span><span class="placeholder-text">Fotografía</span></div>
+          <span class="card-badge badge-new">✨ Nuevo</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Fotografía</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">Fotografía Profesional: Técnica y Creatividad</h3>
+          <p class="card-desc">Composición, iluminación, edición en Lightroom y portafolio profesional.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">IT</div><div><span class="inst-name">Isabella Torres</span><span class="inst-role">Fotógrafa — National Geographic</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.9</span></div><span class="enrollments">5,800 alumnos</span><span class="duration">⏱ 24h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$699</span><span class="price-new">$349</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="datos">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#003049,#d62828)">
+          <img src="assets/img/curso-sql.jpg" alt="SQL" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🗄️</span><span class="placeholder-text">SQL & BD</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Datos & IA</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">SQL y Bases de Datos: De Cero a DBA</h3>
+          <p class="card-desc">MySQL, PostgreSQL, optimización de queries, diseño de esquemas y administración.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">MH</div><div><span class="inst-name">Miguel Herrera</span><span class="inst-role">DBA Senior @ Oracle</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★☆ <span>4.6</span></div><span class="enrollments">18,300 alumnos</span><span class="duration">⏱ 35h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$799</span><span class="price-new">$399</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="diseno">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#5c1f87,#ff6b35)">
+          <img src="assets/img/curso-illustrator.jpg" alt="Illustrator" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">🖌️</span><span class="placeholder-text">Illustrator</span></div>
+          <span class="card-badge badge-sale">💸 Oferta</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Diseño</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">Adobe Illustrator: Diseño Vectorial Maestro</h3>
+          <p class="card-desc">Logo design, tipografía, branding e ilustración vectorial desde los fundamentos.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">PN</div><div><span class="inst-name">Paula Navarro</span><span class="inst-role">Brand Designer Freelance</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.8</span></div><span class="enrollments">6,400 alumnos</span><span class="duration">⏱ 20h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$649</span><span class="price-new">$279</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="negocios">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#2d6a4f,#b5e48c)">
+          <img src="assets/img/curso-finanzas.jpg" alt="Finanzas" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">💰</span><span class="placeholder-text">Finanzas</span></div>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Negocios</span><span class="card-level level-basic">Básico</span></div>
+          <h3 class="card-title">Finanzas Personales e Inversión Inteligente</h3>
+          <p class="card-desc">Presupuesto, ahorro, fondos de inversión, bolsa de valores y libertad financiera.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">EO</div><div><span class="inst-name">Elena Ortega</span><span class="inst-role">CFP & Asesora Financiera</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.9</span></div><span class="enrollments">22,100 alumnos</span><span class="duration">⏱ 18h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$599</span><span class="price-new">$249</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+      <article class="course-card" data-cat="programacion">
+        <div class="card-img-wrap" style="background:linear-gradient(135deg,#0077b6,#48cae4)">
+          <img src="assets/img/curso-flutter.jpg" alt="Flutter" class="card-img" onerror="this.style.display='none'"/>
+          <div class="card-img-placeholder"><span class="placeholder-icon">📱</span><span class="placeholder-text">Flutter</span></div>
+          <span class="card-badge badge-hot">🔥 Popular</span>
+        </div>
+        <div class="card-body">
+          <div class="card-meta"><span class="card-category">Programación</span><span class="card-level level-inter">Intermedio</span></div>
+          <h3 class="card-title">Flutter & Dart: Apps Móviles iOS y Android</h3>
+          <p class="card-desc">Crea aplicaciones nativas multiplataforma con animaciones fluidas y state management.</p>
+          <div class="card-instructor"><div class="inst-avatar-fallback">DJ</div><div><span class="inst-name">Daniel Jiménez</span><span class="inst-role">Mobile Dev @ Uber</span></div></div>
+          <div class="card-stats"><div class="stars">★★★★★ <span>4.8</span></div><span class="enrollments">10,700 alumnos</span><span class="duration">⏱ 44h</span></div>
+          <div class="card-footer"><div class="price-wrap"><span class="price-old">$999</span><span class="price-new">$549</span></div><button class="btn-add-cart">Comprar</button></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-inner">
+      <div class="cta-text"><h2>¿No encuentras lo que buscas?</h2><p>Accede a nuestro catálogo completo con más de 120 cursos.</p></div>
+      <a href="categorias.html" class="btn-cta">Ver todas las categorías →</a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"><span class="toast-icon">🛒</span><span class="toast-msg">Curso agregado</span></div>
+
+  <script src="main.js"></script>
+</body>
+</html>
